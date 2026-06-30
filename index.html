@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<template id="__bundler_thumbnail" data-bg-color="#2196F3">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#2196F3"/>
+    <rect x="470" y="150" width="260" height="500" rx="40" fill="#ffffff"/>
+    <rect x="470" y="150" width="260" height="120" rx="40" fill="#1769c4"/>
+    <rect x="470" y="230" width="260" height="40" fill="#1769c4"/>
+    <path d="M600 360 C600 360 555 415 555 455 a45 45 0 0 0 90 0 C645 415 600 360 600 360 Z" fill="#2196F3"/>
+    <rect x="505" y="540" width="190" height="30" rx="15" fill="#E3F0FB"/>
+    <rect x="505" y="590" width="120" height="30" rx="15" fill="#E3F0FB"/>
+  </svg>
+</template>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#0e151e;}
+  ::-webkit-scrollbar{width:0;height:0;}
+</style>
+</helmet>
+
+<div ref="{{ setRoot }}" style="--accent:#2196F3;--accD:#1769c4;--accL:#E8F3FE;--mint:#14B8A6;--mintD:#0E8C7E;--mintL:#E2F7F3;--basefs:19px;max-width:480px;margin:0 auto;height:100vh;background:#F2F6FB;display:flex;flex-direction:column;position:relative;overflow:hidden;font-family:'Pretendard Variable',Pretendard,-apple-system,system-ui,sans-serif;font-size:var(--basefs);line-height:1.65;color:#16222F;-webkit-font-smoothing:antialiased;">
+
+  <!-- ============ HEADER ============ -->
+  <header style="flex:none;background:#fff;border-bottom:1px solid #E6ECF3;padding:14px 16px 13px;box-shadow:0 2px 10px rgba(20,34,47,.04);z-index:30;">
+    <div style="position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+      <button onClick="{{ openToc }}" style="flex:none;display:flex;align-items:center;gap:8px;border:1px solid #DDE6EF;background:#fff;color:var(--accD,#1769c4);font-family:inherit;font-weight:600;font-size:16px;padding:9px 15px;border-radius:999px;cursor:pointer;min-height:42px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><line x1="4" y1="6" x2="20" y2="6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="4" y1="12" x2="20" y2="12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="4" y1="18" x2="14" y2="18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        목차
+      </button>
+      <span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:.04em;color:#fff;background:var(--accent,#2196F3);padding:5px 11px;border-radius:7px;">G9 퀵가이드</span>
+      <div style="flex:none;display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums;">
+        <span style="font-weight:800;font-size:22px;color:var(--accent,#2196F3);">{{ stepNum }}</span>
+        <span style="font-size:15px;color:#90A0B0;font-weight:600;">/ {{ total }}</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;margin-top:8px;">
+      <h1 style="margin:0;font-size:23px;font-weight:700;letter-spacing:-.01em;color:#16222F;line-height:1.3;text-align:center;">{{ title }}</h1>
+    </div>
+    <sc-if value="{{ showProgressBar }}" hint-placeholder-val="{{ true }}">
+      <div style="margin-top:10px;height:7px;border-radius:999px;background:#EAF0F6;overflow:hidden;">
+        <div style="height:100%;width:{{ progressW }};background:linear-gradient(90deg,var(--accent,#2196F3),var(--accD,#1769c4));border-radius:999px;transition:width .35s cubic-bezier(.4,0,.2,1);"></div>
+      </div>
+    </sc-if>
+  </header>
+
+  <!-- ============ VIEWPORT ============ -->
+  <div style="flex:1;overflow:hidden;position:relative;background:#F2F6FB;">
+    <div style="display:flex;height:100%;width:100%;align-items:stretch;transform:{{ trackStyle }};transition:transform .38s cubic-bezier(.4,0,.2,1);">
+
+      <!-- ===== PANEL 1 : 하루 주입 구성 이해하기 (BLUE) ===== -->
+      <section data-panel data-screen-label="01 하루 주입 구성" style="flex:0 0 100%;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;">
+        <div style="padding:22px 18px 44px;display:flex;flex-direction:column;gap:20px;">
+          <p style="margin:0;color:#46586A;font-size:17.5px;">기저 인슐린은 <b style="color:#16222F;">24시간 자동 주입</b>하고, 볼러스는 <b style="color:#16222F;">식사 시점에 추가</b>하며, 임시기저는 <b style="color:#16222F;">상황에 따라 조정</b>할 수 있습니다.</p>
+
+          <div style="background:#fff;border:1px solid #E6ECF3;border-radius:18px;padding:16px 12px 12px;box-shadow:0 2px 10px rgba(20,34,47,.04);">
+            <div style="font-size:14px;font-weight:700;color:#46586A;padding:0 6px 6px;">하루 인슐린 주입 구성 (예시)</div>
+            <svg viewBox="0 0 480 270" style="width:100%;height:auto;display:block;font-family:inherit;">
+              <g stroke="#EDF1F6" stroke-width="1">
+                <line x1="44" y1="226" x2="456" y2="226"/>
+                <line x1="44" y1="176.5" x2="456" y2="176.5"/>
+                <line x1="44" y1="127" x2="456" y2="127"/>
+                <line x1="44" y1="77.5" x2="456" y2="77.5"/>
+                <line x1="44" y1="28" x2="456" y2="28"/>
+              </g>
+              <g fill="#9AA9B8" font-size="11" text-anchor="end">
+                <text x="38" y="230">0U</text><text x="38" y="180.5">1U</text><text x="38" y="131">2U</text><text x="38" y="81.5">3U</text><text x="38" y="32">4U</text>
+              </g>
+              <polygon points="44,181.4 301.5,181.4 301.5,201 456,201 456,226 44,226" fill="#1FA255" fill-opacity="0.16"/>
+              <polyline points="44,181.4 301.5,181.4 301.5,201 456,201" fill="none" stroke="#1FA255" stroke-width="2.4" stroke-linejoin="round"/>
+              <g fill="#7C5CD6">
+                <rect x="174" y="87" width="15" height="139" rx="3"/>
+                <rect x="251" y="53" width="15" height="173" rx="3"/>
+                <rect x="354" y="105" width="15" height="121" rx="3"/>
+              </g>
+              <g fill="#7C5CD6" font-size="11" font-weight="700" text-anchor="middle">
+                <text x="181" y="80">8.0U</text><text x="258" y="46">10.0U</text><text x="361" y="98">7.0U</text>
+              </g>
+              <g fill="#7A8898" font-size="10.5" text-anchor="middle">
+                <text x="181" y="240">아침</text><text x="258" y="240">점심</text><text x="361" y="240">저녁</text>
+              </g>
+              <line x1="301.5" y1="28" x2="301.5" y2="226" stroke="#14B8A6" stroke-width="1.6" stroke-dasharray="4 4"/>
+              <g transform="translate(301.5,40)">
+                <rect x="2" y="-12" width="92" height="20" rx="5" fill="#D7F2EC"/>
+                <text x="48" y="2" fill="#0E8C7E" font-size="10.5" font-weight="700" text-anchor="middle">임시기저 50% ↓</text>
+              </g>
+              <g fill="#9AA9B8" font-size="10.5" text-anchor="middle">
+                <text x="44" y="261">00</text><text x="147" y="261">06</text><text x="198" y="261">09</text><text x="250" y="261">12</text><text x="301" y="261">15</text><text x="353" y="261">18</text><text x="456" y="261">24</text>
+              </g>
+            </svg>
+            <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:8px 4px 2px;font-size:13.5px;color:#5A6B7B;">
+              <span style="display:flex;align-items:center;gap:6px;"><span style="width:14px;height:10px;border-radius:3px;background:#1FA255;opacity:.55;"></span>기저</span>
+              <span style="display:flex;align-items:center;gap:6px;"><span style="width:14px;height:10px;border-radius:3px;background:#7C5CD6;"></span>볼러스</span>
+              <span style="display:flex;align-items:center;gap:6px;"><span style="width:16px;border-top:2px dashed #14B8A6;"></span>임시기저</span>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="background:#fff;border:1px solid #E6ECF3;border-radius:14px;padding:14px;">
+              <div style="font-size:13.5px;color:#7A8898;font-weight:600;">기저 총량</div>
+              <div style="font-size:25px;font-weight:800;color:#1FA255;margin:2px 0 4px;font-variant-numeric:tabular-nums;">28.5<span style="font-size:14px;color:#9AA9B8;font-weight:600;"> U/day</span></div>
+              <div style="font-size:13.5px;color:#5A6B7B;">3분 간격 24시간 자동</div>
+            </div>
+            <div style="background:#fff;border:1px solid #E6ECF3;border-radius:14px;padding:14px;">
+              <div style="font-size:13.5px;color:#7A8898;font-weight:600;">볼러스 총량</div>
+              <div style="font-size:25px;font-weight:800;color:#7C5CD6;margin:2px 0 4px;font-variant-numeric:tabular-nums;">25.0<span style="font-size:14px;color:#9AA9B8;font-weight:600;"> U/day</span></div>
+              <div style="font-size:13.5px;color:#5A6B7B;">아침 8 · 점심 10 · 저녁 7</div>
+            </div>
+            <div style="background:#fff;border:1px solid #E6ECF3;border-radius:14px;padding:14px;">
+              <div style="font-size:13.5px;color:#7A8898;font-weight:600;">임시기저</div>
+              <div style="font-size:25px;font-weight:800;color:#14B8A6;margin:2px 0 4px;font-variant-numeric:tabular-nums;">50<span style="font-size:14px;color:#9AA9B8;font-weight:600;"> %</span></div>
+              <div style="font-size:13.5px;color:#5A6B7B;">15:00 운동 시작 시 감소</div>
+            </div>
+            <div style="background:#2196F3;border-radius:14px;padding:14px;color:#fff;">
+              <div style="font-size:13.5px;opacity:.85;font-weight:600;">하루 합계</div>
+              <div style="font-size:25px;font-weight:800;margin:2px 0 4px;font-variant-numeric:tabular-nums;">53.5<span style="font-size:14px;opacity:.8;font-weight:600;"> U</span></div>
+              <div style="font-size:13.5px;opacity:.85;">[주입기록] 메뉴에서 확인</div>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:11px;">
+            <div style="font-size:15px;font-weight:700;color:#16222F;">실제 메인 화면 예시</div>
+            <img src="images/intro-main.png" alt="하루 주입 구성 이해하기" style="display:block;width:100%;height:210px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;">
+          </div>
+
+          <div style="display:flex;gap:11px;background:#FFF6E9;border:1px solid #F3DDB4;border-left:4px solid #E8943A;border-radius:12px;padding:14px 15px;">
+            <span style="flex:none;margin-top:1px;"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3 L22 20 L2 20 Z" fill="none" stroke="#E8943A" stroke-width="2" stroke-linejoin="round"/><line x1="12" y1="9.5" x2="12" y2="14" stroke="#E8943A" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#E8943A"/></svg></span>
+            <p style="margin:0;font-size:15.5px;color:#8A5A14;">위 주입량은 이해를 돕기 위한 <b>예시</b>입니다. 반드시 <b>의사의 처방</b>을 받아 설정·주입을 진행하세요.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PANEL 2 : 기저 설정하기 (GREEN) ===== -->
+      <section data-panel data-screen-label="02 기저 설정하기" style="flex:0 0 100%;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;">
+        <div style="padding:22px 18px 44px;display:flex;flex-direction:column;gap:18px;">
+          <span style="font-size:13px;font-weight:700;letter-spacing:.05em;color:#1FA255;">기저 · BASAL</span>
+          <div style="background:var(--accL,#E7F6EC);border-radius:14px;padding:16px;">
+            <div style="font-weight:700;font-size:17px;margin-bottom:6px;">기저(Basal)란?</div>
+            <p style="margin:0;font-size:16px;color:#3C4E60;">24시간 동안 기본 혈당을 안정적으로 유지하기 위해 지속 투여되는 인슐린입니다. 1시간 단위로 설정하면 하루 종일 소량씩(3분 간격) 자동 주입됩니다.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+              <span style="font-size:13.5px;background:#fff;color:#15803D;border:1px solid #cdeed8;padding:4px 10px;border-radius:8px;font-weight:600;">설정 범위 0U ~ 3U / 시간</span>
+              <span style="font-size:13.5px;background:#fff;color:#15803D;border:1px solid #cdeed8;padding:4px 10px;border-radius:8px;font-weight:600;">조절 단위 0.01U</span>
+            </div>
+          </div>
+          <div style="font-size:15px;color:#5A6B7B;">총 <b style="color:#16222F;">6가지 패턴</b>을 저장·선택할 수 있어요 — 기본 · 생활1·2·3 · 닥터1·2</div>
+
+          <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#1FA255);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">1</span><div style="padding-top:3px;font-size:16.5px;">메인 화면에서 <b>[다음] 스와이프</b>로 메뉴 화면으로 이동합니다.</div></div><img src="images/basal-set-1.png" alt="기저 설정하기 1단계" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+          <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#1FA255);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">2</span><div style="padding-top:3px;font-size:16.5px;"><b>[기저]</b> 메뉴를 탭합니다.</div></div><img src="images/basal-set-2.png" alt="기저 설정하기 2단계" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+          <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#1FA255);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">3</span><div style="padding-top:3px;font-size:16.5px;"><b>[기저설정]</b> 메뉴를 탭합니다.</div></div><img src="images/basal-set-3.png" alt="기저 설정하기 3단계" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+          <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#1FA255);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">4</span><div style="padding-top:3px;font-size:16.5px;">해당 위치를 위/아래로 밀어 6가지 패턴 중 설정할 패턴을 선택합니다.</div></div><img src="images/basal-set-4.png" alt="기저 설정하기 4단계" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+          <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#1FA255);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">5</span><div style="padding-top:3px;font-size:16.5px;">패턴 선택 후 <b>[다음] 스와이프(←)</b>로 이동합니다.</div></div><img src="images/basal-set-5.png" alt="기저 설정하기 5단계" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+
+          <!-- STEP 6 : 설정 방식 선택 (전체 / 시간별 분기) -->
+          <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#1FA255);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">6</span><div style="padding-top:3px;font-size:16.5px;">기저 주입량을 설정할 <b>방식을 선택</b>합니다. 아래에서 <b>[전체 설정]</b> 또는 <b>[시간별 설정]</b>을 선택하세요.</div></div>
+            <img src="images/basal-set-6.png" alt="기저 설정하기 6단계 — 설정 방식 선택" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;">
+
+            <!-- 세그먼트 토글 -->
+            <div style="display:flex;gap:6px;background:#E7F0EA;padding:5px;border-radius:13px;">
+              <button onClick="{{ setBasalAll }}" style="flex:1;border:none;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;padding:12px 0;border-radius:10px;background:{{ basAllBg }};color:{{ basAllFg }};box-shadow:{{ basAllShadow }};transition:all .2s;">전체 설정</button>
+              <button onClick="{{ setBasalHourly }}" style="flex:1;border:none;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;padding:12px 0;border-radius:10px;background:{{ basHourBg }};color:{{ basHourFg }};box-shadow:{{ basHourShadow }};transition:all .2s;">시간별 설정</button>
+            </div>
+
+            <!-- 전체 설정 -->
+            <div style="display:{{ basAllDisp }};flex-direction:column;gap:11px;">
+              <div style="background:var(--accL,#E7F6EC);border:1px solid #CDEED8;border-radius:12px;padding:13px 14px;font-size:15px;color:#2F4A3A;line-height:1.6;"><b style="color:#15803D;">전체 설정</b> — 00시~24시까지 동일한 기저량을 한 번에 일괄 설정할 때 사용합니다.</div>
+              <div style="background:#F7FAFD;border:1px solid #E6ECF3;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;"><div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:25px;height:25px;border-radius:50%;background:#1FA255;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">1</span><div style="padding-top:2px;font-size:15px;"><b>전체 설정 진행</b> — 0U~3U까지 조절하여 저장할 수 있습니다. 오른쪽 숫자를 위/아래로 밀어 각 시간대의 기저 주입량을 설정합니다.</div></div><img src="images/basal-all-1.png" alt="전체 설정 진행 화면 (00–24 일괄)" style="display:block;width:100%;height:175px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="background:#F7FAFD;border:1px solid #E6ECF3;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;"><div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:25px;height:25px;border-radius:50%;background:#1FA255;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">2</span><div style="padding-top:2px;font-size:15px;"><b>[다음] 스와이프</b> — 원하는 주입량을 맞춘 후 <b>[다음] 스와이프</b>로 이동합니다.</div></div><img src="images/basal-all-2.png" alt="전체 설정 → [다음] 스와이프 화면" style="display:block;width:100%;height:175px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+            </div>
+
+            <!-- 시간별 설정 -->
+            <div style="display:{{ basHourDisp }};flex-direction:column;gap:11px;">
+              <div style="background:var(--accL,#E7F6EC);border:1px solid #CDEED8;border-radius:12px;padding:13px 14px;font-size:15px;color:#2F4A3A;line-height:1.6;"><b style="color:#15803D;">시간별 설정</b> — 시간대별로 각각 다른 기저량을 세밀하게 설정할 때 사용합니다.</div>
+              <div style="background:#F7FAFD;border:1px solid #E6ECF3;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;"><div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:25px;height:25px;border-radius:50%;background:#1FA255;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">1</span><div style="padding-top:2px;font-size:15px;"><b>각 시간대 기저량 선택</b> — 1시간마다 0U~3U까지 조절하여 저장할 수 있습니다. 오른쪽 숫자를 위/아래로 밀어 각 시간대의 기저 주입량을 설정합니다. 왼쪽 상단에는 설정된 용량만큼 막대그래프로 표현됩니다. 왼쪽 숫자를 위/아래로 밀어 다음 시간대로 이동한 후 같은 방식으로 기저 주입량을 조절하세요.</div></div><img src="images/basal-hourly-1.png" alt="시간별 설정 진행 화면 (1시간 단위)" style="display:block;width:100%;height:175px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="background:#EEF7F1;border:1px solid #CDEED8;border-radius:10px;padding:11px 13px;font-size:13.5px;color:#2F4A3A;line-height:1.6;">참고 · 초기 설정값은 0.00U이며, 설정량은 최대 3U/시간, 하루 총 설정량은 최대 72U/하루입니다.</div>
+              <div style="background:#F7FAFD;border:1px solid #E6ECF3;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;"><div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:25px;height:25px;border-radius:50%;background:#1FA255;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">2</span><div style="padding-top:2px;font-size:15px;"><b>[다음] 스와이프(←)</b> — 23–24시간대까지 주입량 조절을 완료했다면 <b>[다음] 스와이프(←)</b>로 이동합니다.</div></div><img src="images/basal-hourly-2.png" alt="시간별 설정 → [다음] 스와이프 화면" style="display:block;width:100%;height:175px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#1FA255);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">7</span><div style="padding-top:3px;font-size:16.5px;">패턴 아이콘과 인슐린 총량을 확인한 뒤 <b>[설정하기]</b>를 탭하면 저장이 완료됩니다.</div></div><img src="images/basal-set-7.png" alt="기저 설정하기 7단계" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+
+          <div style="display:flex;gap:11px;background:#FFF6E9;border:1px solid #F3DDB4;border-left:4px solid #E8943A;border-radius:12px;padding:14px 15px;">
+            <span style="flex:none;margin-top:1px;"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3 L22 20 L2 20 Z" fill="none" stroke="#E8943A" stroke-width="2" stroke-linejoin="round"/><line x1="12" y1="9.5" x2="12" y2="14" stroke="#E8943A" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#E8943A"/></svg></span>
+            <p style="margin:0;font-size:15.5px;color:#8A5A14;">처음부터 다시 설정하려면 화면 왼쪽 끝에서 오른쪽으로(→) 밀면 됩니다. 초기 설정값은 0.00U입니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PANEL 3 : 기저 주입하기 (GREEN + mint temp) ===== -->
+      <section data-panel data-screen-label="03 기저 주입하기" style="flex:0 0 100%;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;">
+        <div style="padding:22px 18px 44px;display:flex;flex-direction:column;gap:18px;">
+          <span style="font-size:13px;font-weight:700;letter-spacing:.05em;color:#1FA255;">기저 · BASAL</span>
+          <p style="margin:0;color:#46586A;font-size:17.5px;">설정해 둔 기저 패턴(기본·생활·닥터) 중 <b style="color:#16222F;">현재 상황에 맞는 패턴</b>을 선택해 주입을 시작합니다.</p>
+
+          <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#1FA255);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">1</span><div style="padding-top:3px;font-size:16.5px;">메뉴 → <b>[기저]</b> → <b>[기저주입]</b> 탭으로 이동합니다.</div></div><img src="images/basal-inj-1.png" alt="[기저주입] 탭 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+          <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#1FA255);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">2</span><div style="padding-top:3px;font-size:16.5px;">위/아래(▲▼)로 밀어 패턴을 선택하고 <b>[다음] 스와이프(←)</b>.</div></div><img src="images/basal-inj-2.png" alt="기저 패턴 선택 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+          <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#1FA255);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">3</span><div style="padding-top:3px;font-size:16.5px;">시간대별 주입량 <b>그래프</b>가 적절한지 확인합니다. → <b>[다음] 스와이프</b>.</div></div><img src="images/basal-inj-3.png" alt="기저 그래프 확인 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+          <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#1FA255);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">4</span><div style="padding-top:3px;font-size:16.5px;">총량 확인 후 <b>[주입하기]</b>를 탭합니다.</div></div><img src="images/basal-inj-4.png" alt="총량 확인 · 주입하기 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+          <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#1FA255);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">5</span><div style="padding-top:3px;font-size:16.5px;">‘기저 주입을 시작합니다’ 메시지 후 메인 화면으로 이동합니다.</div></div><img src="images/basal-inj-5.png" alt="메인 — 기저 주입 중 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+
+          <div style="background:var(--accL,#E7F6EC);border-radius:14px;padding:16px;">
+            <div style="font-weight:700;font-size:16px;margin-bottom:6px;color:#15803D;">주입 동작 원리</div>
+            <ul style="margin:0;padding-left:18px;font-size:15.5px;color:#3C4E60;line-height:1.7;">
+              <li>1시간 주입량을 20등분해 <b>3분에 1번씩</b> 주입합니다.</li>
+              <li>1U/시간 설정 시 3분마다 0.05U씩 주입됩니다.</li>
+            </ul>
+          </div>
+          <div style="display:flex;gap:11px;background:#FFF6E9;border:1px solid #F3DDB4;border-left:4px solid #E8943A;border-radius:12px;padding:14px 15px;">
+            <span style="flex:none;margin-top:1px;"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3 L22 20 L2 20 Z" fill="none" stroke="#E8943A" stroke-width="2" stroke-linejoin="round"/><line x1="12" y1="9.5" x2="12" y2="14" stroke="#E8943A" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#E8943A"/></svg></span>
+            <p style="margin:0;font-size:15.5px;color:#8A5A14;">선택한 패턴에 설정이 저장돼 있지 않으면 <b>‘기저를 설정해 주세요’</b> 화면이 표시됩니다.</p>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:10px;margin-top:6px;">
+            <span style="flex:none;font-size:13px;font-weight:700;letter-spacing:.04em;color:#90A0B0;">특별한 상황 · 추가 옵션</span>
+            <span style="flex:1;height:1px;background:#E2E9F0;"></span>
+          </div>
+
+          <!-- 토글: 기저 일시정지 및 재개 (green) -->
+          <div data-jump="pause" style="background:#fff;border:1px solid #E6ECF3;border-radius:14px;overflow:hidden;">
+            <button onClick="{{ togglePause }}" style="width:100%;text-align:left;border:none;background:transparent;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:12px;padding:16px;min-height:58px;">
+              <span style="flex:none;display:flex;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1FA255" stroke-width="1.8"/><rect x="9" y="8.5" width="2.2" height="7" rx="1" fill="#1FA255"/><rect x="12.8" y="8.5" width="2.2" height="7" rx="1" fill="#1FA255"/></svg></span>
+              <span style="flex:1;font-size:16px;font-weight:700;color:#16222F;">기저 일시정지 및 재개</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" style="transform:rotate({{ pauseRot }});transition:transform .25s;"><path d="M9 5 L16 12 L9 19" stroke="#9AA9B8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div style="display:{{ pauseDisp }};flex-direction:column;gap:14px;padding:0 16px 18px;border-top:1px solid #F0F4F8;">
+              <p style="margin:14px 0 0;font-size:15.5px;color:#46586A;"><b style="color:#16222F;">일시정지</b>는 주입 중 긴급하게 멈춰야 할 때 사용합니다 — 샤워·수영, 주입 막힘, 인슐린·배터리 부족 등.</p>
+              <div style="font-weight:700;font-size:15px;color:#15803D;display:flex;align-items:center;gap:7px;"><span style="width:8px;height:8px;border-radius:2px;background:#1FA255;"></span>기저 일시정지</div>
+              <div style="background:#F7FAFD;border:1px solid #E6ECF3;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;"><div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:25px;height:25px;border-radius:50%;background:#1FA255;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">1</span><div style="padding-top:2px;font-size:15px;">메뉴 화면 → <b>[기저 일시정지]</b> 선택</div></div><img src="images/pause-1.png" alt="[기저 일시정지] 선택 화면" style="display:block;width:100%;height:175px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="background:#F7FAFD;border:1px solid #E6ECF3;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;"><div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:25px;height:25px;border-radius:50%;background:#1FA255;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">2</span><div style="padding-top:2px;font-size:15px;">‘일시정지하시겠습니까?’ → <b>[일시정지]</b> → 완료</div></div><img src="images/pause-2.png" alt="일시정지 확인 · 완료 화면" style="display:block;width:100%;height:175px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="background:#F7FAFD;border:1px solid #E6ECF3;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;"><div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:25px;height:25px;border-radius:50%;background:#1FA255;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">3</span><div style="padding-top:2px;font-size:15px;">일시정지 상태에서는 메인 화면에 <b>기저가 일시정지 중</b>임이 표시됩니다.</div></div><img src="images/pause-3.png" alt="일시정지 시 메인 화면" style="display:block;width:100%;height:175px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="font-weight:700;font-size:15px;color:#15803D;display:flex;align-items:center;gap:7px;"><span style="width:0;height:0;border-left:8px solid #1FA255;border-top:5px solid transparent;border-bottom:5px solid transparent;"></span>기저 시작 (재개)</div>
+              <div style="background:#F7FAFD;border:1px solid #E6ECF3;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;"><div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:25px;height:25px;border-radius:50%;background:#1FA255;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">1</span><div style="padding-top:2px;font-size:15px;">메뉴 화면 → <b>[기저 시작]</b> 선택</div></div><img src="images/resume-1.png" alt="[기저 시작] 선택 화면" style="display:block;width:100%;height:175px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="background:#F7FAFD;border:1px solid #E6ECF3;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;"><div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:25px;height:25px;border-radius:50%;background:#1FA255;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">2</span><div style="padding-top:2px;font-size:15px;">‘시작하시겠습니까?’ → <b>[시작하기]</b> → 재개</div></div><img src="images/resume-2.png" alt="시작 확인 · 재개 완료 화면" style="display:block;width:100%;height:175px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="display:flex;gap:11px;background:#FDECEC;border:1px solid #F1C7C7;border-left:4px solid #D64545;border-radius:12px;padding:13px 14px;">
+                <span style="flex:none;margin-top:1px;"><svg width="21" height="21" viewBox="0 0 24 24"><path d="M12 3 L22 20 L2 20 Z" fill="none" stroke="#D64545" stroke-width="2" stroke-linejoin="round"/><line x1="12" y1="9.5" x2="12" y2="14" stroke="#D64545" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#D64545"/></svg></span>
+                <div style="font-size:15px;color:#9E2B2B;"><b>자동 정지 조건</b> — 주입 경로 막힘 / 인슐린 잔량 10U 미만 / 배터리 10% 미만. 원인 해결 후 <b>[기저 시작]</b>으로 재개하세요.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 토글: 임시기저 설정 및 실행 (mint) -->
+          <div data-jump="temp" style="background:#fff;border:1px solid #E6ECF3;border-radius:14px;overflow:hidden;">
+            <button onClick="{{ toggleTemp }}" style="width:100%;text-align:left;border:none;background:transparent;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:12px;padding:16px;min-height:58px;">
+              <span style="flex:none;display:flex;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#14B8A6" stroke-width="1.8"/><path d="M12 7 V12 L15 14" stroke="#14B8A6" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <span style="flex:1;font-size:16px;font-weight:700;color:#16222F;">임시기저 설정 및 실행</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" style="transform:rotate({{ tempRot }});transition:transform .25s;"><path d="M9 5 L16 12 L9 19" stroke="#9AA9B8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div style="display:{{ tempDisp }};flex-direction:column;gap:14px;padding:0 16px 18px;border-top:1px solid #F0F4F8;">
+              <p style="margin:14px 0 0;font-size:15.5px;color:#46586A;">운동·고단백/고지방 식사·컨디션 변화 등으로 요구량이 달라졌을 때, <b style="color:#16222F;">지정한 시간 동안만</b> 기저량을 늘리거나 줄입니다. 시간이 끝나면 자동 복귀합니다.</p>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div style="background:var(--mintL,#E2F7F3);border:1px solid #C8EEE7;border-radius:12px;padding:12px;"><div style="font-size:13px;color:#0E8C7E;font-weight:600;">유지 시간</div><div style="font-size:15.5px;font-weight:700;margin-top:3px;">30분 ~ 24시간<div style="font-size:13px;color:#5A9C93;font-weight:500;">15분 단위</div></div></div>
+                <div style="background:var(--mintL,#E2F7F3);border:1px solid #C8EEE7;border-radius:12px;padding:12px;"><div style="font-size:13px;color:#0E8C7E;font-weight:600;">조절 방식</div><div style="font-size:14px;font-weight:600;margin-top:3px;line-height:1.5;">주입률 0~250%<br>또는 주입량 0~7.50U/hr</div></div>
+              </div>
+              <div style="background:#F7FAFD;border:1px solid #E6ECF3;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;"><div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:25px;height:25px;border-radius:50%;background:#14B8A6;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">1</span><div style="padding-top:2px;font-size:15px;">메뉴 → <b>[기저]</b> → <b>[임시기저]</b> 탭으로 이동합니다.</div></div><img src="images/temp-1.png" alt="[임시기저] 탭 화면" style="display:block;width:100%;height:175px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="background:#F7FAFD;border:1px solid #E6ECF3;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;"><div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:25px;height:25px;border-radius:50%;background:#14B8A6;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">2</span><div style="padding-top:2px;font-size:15px;">현재 <b>주입 중인 기저 패턴</b>을 확인한 후 <b>[다음] 스와이프</b>.</div></div><img src="images/temp-2.png" alt="주입 중 패턴 확인 화면" style="display:block;width:100%;height:175px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="background:#F7FAFD;border:1px solid #E6ECF3;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;"><div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:25px;height:25px;border-radius:50%;background:#14B8A6;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">3</span><div style="padding-top:2px;font-size:15px;"><b>주입시간</b>(30분~24시간, 15분 단위)을 설정 → <b>[다음]</b>.</div></div><img src="images/temp-3.png" alt="주입시간 설정 화면" style="display:block;width:100%;height:175px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="background:#F7FAFD;border:1px solid #E6ECF3;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:11px;"><div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:25px;height:25px;border-radius:50%;background:#14B8A6;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">4</span><div style="padding-top:2px;font-size:15px;">조절할 방식을 <b>탭해서 선택</b>합니다 — 아래에서 <b>[주입률]</b> 또는 <b>[주입량]</b>을 선택하세요.</div></div>
+                <div style="display:flex;gap:6px;background:#E2F7F3;padding:5px;border-radius:11px;">
+                  <button onClick="{{ setTempRate }}" style="flex:1;border:none;cursor:pointer;font-family:inherit;font-size:14.5px;font-weight:700;padding:10px 0;border-radius:8px;background:{{ tempRateBg }};color:{{ tempRateFg }};box-shadow:{{ tempRateShadow }};transition:all .2s;">주입률 (%)</button>
+                  <button onClick="{{ setTempAmt }}" style="flex:1;border:none;cursor:pointer;font-family:inherit;font-size:14.5px;font-weight:700;padding:10px 0;border-radius:8px;background:{{ tempAmtBg }};color:{{ tempAmtFg }};box-shadow:{{ tempAmtShadow }};transition:all .2s;">주입량 (U/hr)</button>
+                </div>
+                <div style="display:{{ tempRateDisp }};"><img src="images/temp-rate-4.png" alt="[주입률] 선택 화면" style="display:block;width:100%;height:175px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div><div style="display:{{ tempAmtDisp }};"><img src="images/temp-amt-4.png" alt="[주입량] 선택 화면" style="display:block;width:100%;height:175px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div></div>
+              <div style="background:#F7FAFD;border:1px solid #E6ECF3;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;"><div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:25px;height:25px;border-radius:50%;background:#14B8A6;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">5</span><div style="padding-top:2px;font-size:15px;">선택한 방식으로 값을 설정한 뒤 <b>[다음]</b>.<div style="display:{{ tempRateDisp }};margin-top:7px;padding:9px 11px;background:var(--mintL,#E2F7F3);border:1px solid #C8EEE7;border-radius:9px;font-size:14px;color:#2F4A3A;"><b style="color:#0E8C7E;">주입률(%)</b> — 현재 기저량 대비 비율로 조절. <b>0~250%</b> (5% 단위).</div><div style="display:{{ tempAmtDisp }};margin-top:7px;padding:9px 11px;background:var(--mintL,#E2F7F3);border:1px solid #C8EEE7;border-radius:9px;font-size:14px;color:#2F4A3A;"><b style="color:#0E8C7E;">주입량(U/hr)</b> — 시간당 정량으로 조절. <b>0~7.50U/hr</b>.</div></div></div><div style="display:{{ tempRateDisp }};"><img src="images/temp-rate-5.png" alt="주입률(%) 값 설정 화면" style="display:block;width:100%;height:175px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div><div style="display:{{ tempAmtDisp }};"><img src="images/temp-amt-5.png" alt="주입량(U/hr) 값 설정 화면" style="display:block;width:100%;height:175px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div></div>
+              <div style="background:#F7FAFD;border:1px solid #E6ECF3;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;"><div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:25px;height:25px;border-radius:50%;background:#14B8A6;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">6</span><div style="padding-top:2px;font-size:15px;"><b>[실행하기]</b>를 탭해 임시기저를 실행합니다.</div></div><div style="display:{{ tempRateDisp }};"><img src="images/temp-rate-6.png" alt="주입률 — [실행하기] 탭 화면" style="display:block;width:100%;height:175px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div><div style="display:{{ tempAmtDisp }};"><img src="images/temp-amt-6.png" alt="주입량 — [실행하기] 탭 화면" style="display:block;width:100%;height:175px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div></div>
+              <div style="background:#F7FAFD;border:1px solid #E6ECF3;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;"><div style="display:flex;gap:10px;align-items:flex-start;"><span style="flex:none;width:25px;height:25px;border-radius:50%;background:#14B8A6;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">7</span><div style="padding-top:2px;font-size:15px;">진행 화면에 <b>진행시간 · 주입량(률) · 잔여시간</b>이 표시됩니다.</div></div><div style="display:{{ tempRateDisp }};"><img src="images/temp-rate-7.png" alt="주입률 — 진행 화면 (진행/잔여시간)" style="display:block;width:100%;height:175px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div><div style="display:{{ tempAmtDisp }};"><img src="images/temp-amt-7.png" alt="주입량 — 진행 화면 (진행/잔여시간)" style="display:block;width:100%;height:175px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div></div>
+              <div style="display:flex;flex-direction:column;gap:8px;background:var(--mintL,#E2F7F3);border:1px solid #C8EEE7;border-radius:12px;padding:13px 14px;">
+                <div style="font-size:13px;font-weight:700;color:#0E8C7E;letter-spacing:.03em;">참고</div>
+                <p style="margin:0;font-size:14.5px;color:#2F4A3A;line-height:1.6;">· 진행 화면에서 <b>뒤로 스와이프</b>하면 메인 화면으로 복귀할 수 있습니다.</p>
+                <p style="margin:0;font-size:14.5px;color:#2F4A3A;line-height:1.6;">· 하단 <b>[중단하기]</b>를 탭하면 임시기저를 언제든 중단할 수 있습니다.</p>
+              </div>
+              <div style="display:flex;gap:11px;background:#FFF6E9;border:1px solid #F3DDB4;border-left:4px solid #E8943A;border-radius:12px;padding:13px 14px;">
+                <span style="flex:none;margin-top:1px;"><svg width="21" height="21" viewBox="0 0 24 24"><path d="M12 3 L22 20 L2 20 Z" fill="none" stroke="#E8943A" stroke-width="2" stroke-linejoin="round"/><line x1="12" y1="9.5" x2="12" y2="14" stroke="#E8943A" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#E8943A"/></svg></span>
+                <p style="margin:0;font-size:15px;color:#8A5A14;">주입률은 5% 단위(100% 불가), 00.00U 선택 시 [다음] 비활성 — <b>0.01U 이상</b> 선택하세요.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PANEL 4 : 볼러스 설정하기 (PURPLE) ===== -->
+      <section data-panel data-screen-label="04 볼러스 설정하기" style="flex:0 0 100%;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;">
+        <div style="padding:22px 18px 44px;display:flex;flex-direction:column;gap:18px;">
+          <span style="font-size:13px;font-weight:700;letter-spacing:.05em;color:#7C5CD6;">볼러스 · BOLUS</span>
+          <div style="background:#F4F0FD;border-radius:14px;padding:16px;">
+            <div style="font-weight:700;font-size:17px;margin-bottom:6px;">볼러스(Bolus)란?</div>
+            <p style="margin:0;font-size:16px;color:#3C4E60;">아침·점심·저녁 식사 등 음식 섭취에 따른 식후 고혈당을 조절하기 위해 주입하는 인슐린입니다. 주입속도는 1분당 1~15U(기본 5U/분).</p>
+          </div>
+          <div style="font-size:15px;color:#5A6B7B;">설정 항목은 <b style="color:#16222F;">식사시간 · 식전량 · 주입속도</b> 3가지입니다. 아래 탭에서 각각 선택해 설정하세요. 모든 항목은 메뉴 → <b>[볼러스]</b> → <b>[볼러스 설정]</b>에서 시작합니다.</div>
+
+          <!-- 서브탭 -->
+          <div style="display:flex;gap:5px;background:#ECE7F8;padding:5px;border-radius:13px;">
+            <button onClick="{{ setBsetTime }}" style="flex:1;border:none;cursor:pointer;font-family:inherit;font-size:15px;font-weight:700;padding:11px 0;border-radius:9px;background:{{ bsTimeBg }};color:{{ bsTimeFg }};box-shadow:{{ bsTimeShadow }};transition:all .2s;">식사시간</button>
+            <button onClick="{{ setBsetDose }}" style="flex:1;border:none;cursor:pointer;font-family:inherit;font-size:15px;font-weight:700;padding:11px 0;border-radius:9px;background:{{ bsDoseBg }};color:{{ bsDoseFg }};box-shadow:{{ bsDoseShadow }};transition:all .2s;">식전량</button>
+            <button onClick="{{ setBsetSpeed }}" style="flex:1;border:none;cursor:pointer;font-family:inherit;font-size:15px;font-weight:700;padding:11px 0;border-radius:9px;background:{{ bsSpeedBg }};color:{{ bsSpeedFg }};box-shadow:{{ bsSpeedShadow }};transition:all .2s;">주입속도</button>
+          </div>
+
+          <!-- 식사시간 -->
+          <div style="display:{{ bsTimeDisp }};flex-direction:column;gap:14px;">
+            <div style="background:#F4F0FD;border-radius:12px;padding:13px 15px;font-size:15px;color:#3C4E60;line-height:1.6;"><b style="color:#5E3DB3;">식사시간</b> — 설정한 시간대에 맞춰 실제 볼러스 주입 화면에 아침·점심·저녁이 자동으로 표시됩니다.</div>
+            <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">1</span><div style="padding-top:3px;font-size:16.5px;">메뉴 → <b>[볼러스]</b> → <b>[볼러스 설정]</b> 탭으로 이동합니다.</div></div><img src="images/bset-time-1.png" alt="[볼러스 설정] 탭 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+            <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">2</span><div style="padding-top:3px;font-size:16.5px;"><b>[식사시간]</b>을 선택해 현재 설정을 확인하고 <b>[다음] 스와이프(←)</b>.</div></div><img src="images/bset-time-2.png" alt="[식사시간] 선택 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+            <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">3</span><div style="padding-top:3px;font-size:16.5px;"><b>아침→점심→저녁</b> 순으로 시작 시각을 설정합니다. <span style="color:#7A8898;">초기: 아침 00시~ / 점심 10시~ / 저녁 15시~ · 흰색 숫자는 변경 가능, 회색 숫자는 과거 고정값</span></div></div>
+              <div style="display:flex;flex-direction:column;gap:6px;"><span style="font-size:13px;font-weight:700;color:#5E3DB3;">아침</span><img src="images/bset-time-3a.png" alt="아침 시간 설정 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="display:flex;flex-direction:column;gap:6px;"><span style="font-size:13px;font-weight:700;color:#5E3DB3;">점심</span><img src="images/bset-time-3b.png" alt="점심 시간 설정 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="display:flex;flex-direction:column;gap:6px;"><span style="font-size:13px;font-weight:700;color:#5E3DB3;">저녁</span><img src="images/bset-time-3c.png" alt="저녁 시간 설정 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+            </div>
+            <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">4</span><div style="padding-top:3px;font-size:16.5px;">선택한 식사시간을 확인한 후 <b>[설정하기]</b>를 탭하면 완료됩니다.</div></div><img src="images/bset-time-4.png" alt="식사시간 설정 완료 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+            <div style="display:flex;gap:11px;background:#FFF6E9;border:1px solid #F3DDB4;border-left:4px solid #E8943A;border-radius:12px;padding:14px 15px;">
+              <span style="flex:none;margin-top:1px;"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3 L22 20 L2 20 Z" fill="none" stroke="#E8943A" stroke-width="2" stroke-linejoin="round"/><line x1="12" y1="9.5" x2="12" y2="14" stroke="#E8943A" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#E8943A"/></svg></span>
+              <p style="margin:0;font-size:15.5px;color:#8A5A14;">식사시간 초기 설정은 주입 화면과 연동됩니다 — 00–10시 아침 / 10–15시 점심 / 15–00시 저녁.</p>
+            </div>
+          </div>
+
+          <!-- 식전량 -->
+          <div style="display:{{ bsDoseDisp }};flex-direction:column;gap:14px;">
+            <div style="background:#F4F0FD;border-radius:12px;padding:13px 15px;font-size:15px;color:#3C4E60;line-height:1.6;"><b style="color:#5E3DB3;">식전량</b> — 식사 전 미리 주입할 인슐린 용량을 설정합니다.</div>
+            <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">1</span><div style="padding-top:3px;font-size:16.5px;">메뉴 → <b>[볼러스]</b> → <b>[볼러스 설정]</b> 탭으로 이동합니다.</div></div><img src="images/bset-dose-1.png" alt="[볼러스 설정] 탭 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+            <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">2</span><div style="padding-top:3px;font-size:16.5px;">식사시간 정보 화면에서 화면을 <b>아래에서 위로</b> 밀어 <b>[식전량]</b> 항목을 선택합니다.</div></div><img src="images/bset-dose-2.png" alt="[식전량] 항목 선택 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+            <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">3</span><div style="padding-top:3px;font-size:16.5px;"><b>[다음] 스와이프(←)</b>로 식전량 설정 화면으로 이동합니다.</div></div><img src="images/bset-dose-2b.png" alt="식전량 [다음] 스와이프 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+            <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">4</span><div style="padding-top:3px;font-size:16.5px;"><b>아침식사→점심식사→저녁식사</b> 순으로 식전량을 설정합니다. 화면을 위/아래로 밀어 조절하세요. <span style="color:#7A8898;">초기값 0.00U · 0~30U 범위</span></div></div>
+              <div style="display:flex;flex-direction:column;gap:6px;"><span style="font-size:13px;font-weight:700;color:#5E3DB3;">아침식사</span><img src="images/bset-dose-3a.png" alt="아침식사 식전량 설정 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="display:flex;flex-direction:column;gap:6px;"><span style="font-size:13px;font-weight:700;color:#5E3DB3;">점심식사</span><img src="images/bset-dose-3b.png" alt="점심식사 식전량 설정 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="display:flex;flex-direction:column;gap:6px;"><span style="font-size:13px;font-weight:700;color:#5E3DB3;">저녁식사</span><img src="images/bset-dose-3c.png" alt="저녁식사 식전량 설정 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+            </div>
+            <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">5</span><div style="padding-top:3px;font-size:16.5px;">선택한 식전량을 확인한 후 <b>[설정하기]</b>를 탭하면 완료됩니다.</div></div><img src="images/bset-dose-4.png" alt="식전량 설정 완료 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+            <div style="display:flex;gap:11px;background:#FFF6E9;border:1px solid #F3DDB4;border-left:4px solid #E8943A;border-radius:12px;padding:14px 15px;">
+              <span style="flex:none;margin-top:1px;"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3 L22 20 L2 20 Z" fill="none" stroke="#E8943A" stroke-width="2" stroke-linejoin="round"/><line x1="12" y1="9.5" x2="12" y2="14" stroke="#E8943A" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#E8943A"/></svg></span>
+              <p style="margin:0;font-size:15.5px;color:#8A5A14;">00.00U 선택 시 <b>[다음]</b> 스와이프가 비활성화됩니다. <b>0.01U 이상</b>의 값을 선택해 주세요.</p>
+            </div>
+          </div>
+
+          <!-- 주입속도 -->
+          <div style="display:{{ bsSpeedDisp }};flex-direction:column;gap:14px;">
+            <div style="background:#F4F0FD;border-radius:12px;padding:13px 15px;font-size:15px;color:#3C4E60;line-height:1.6;"><b style="color:#5E3DB3;">주입속도</b> — 인슐린이 몸에 들어가는 속도를 나에게 맞게 조절합니다.</div>
+            <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">1</span><div style="padding-top:3px;font-size:16.5px;">메뉴 → <b>[볼러스]</b> → <b>[볼러스 설정]</b> 탭으로 이동합니다.</div></div><img src="images/bset-speed-1.png" alt="[볼러스 설정] 탭 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+            <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">2</span><div style="padding-top:3px;font-size:16.5px;">화면을 <b>아래에서 위로</b> 밀어 <b>[주입속도]</b> 항목을 선택합니다. <span style="color:#7A8898;">초기값 5U/분</span></div></div><img src="images/bset-speed-2.png" alt="[주입속도] 항목 선택 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+            <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">3</span><div style="padding-top:3px;font-size:16.5px;"><b>[다음] 스와이프(←)</b>로 주입속도 설정 화면으로 이동합니다.</div></div><img src="images/bset-speed-2b.png" alt="주입속도 [다음] 스와이프 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+            <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">4</span><div style="padding-top:3px;font-size:16.5px;">1분당 주입되는 양으로, <b>1~15U/분</b> 범위로 설정합니다. 원하는 속도를 선택한 후 <b>[다음] 스와이프</b>.</div></div><img src="images/bset-speed-3.png" alt="주입속도 설정 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+            <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">5</span><div style="padding-top:3px;font-size:16.5px;">선택한 주입속도를 확인한 후 <b>[설정하기]</b>를 탭하면 완료됩니다.</div></div><img src="images/bset-speed-4.png" alt="주입속도 설정 완료 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+          </div>
+
+          <div style="display:flex;gap:11px;background:#EDF6EF;border:1px solid #CDEAD6;border-left:4px solid #1FA255;border-radius:12px;padding:13px 14px;">
+            <span style="flex:none;margin-top:1px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1FA255" stroke-width="1.8"/><path d="M8 12.5 l2.5 2.5 l5 -5.5" stroke="#1FA255" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <p style="margin:0;font-size:14.5px;color:#246B43;">설정을 취소하거나 처음부터 다시 하려면 화면 왼쪽 끝에서 오른쪽으로(→) 밀어 메뉴 화면으로 이동하세요.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PANEL 5 : 볼러스 주입하기 (PURPLE, 탭) ===== -->
+      <section data-panel data-screen-label="05 볼러스 주입하기" style="flex:0 0 100%;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;">
+        <div style="padding:18px 18px 44px;display:flex;flex-direction:column;gap:18px;">
+          <span style="font-size:13px;font-weight:700;letter-spacing:.05em;color:#7C5CD6;">볼러스 · BOLUS</span>
+
+          <div style="display:flex;gap:6px;background:#ECE7F8;padding:5px;border-radius:14px;">
+            <button onClick="{{ setMeal }}" style="flex:1;border:none;cursor:pointer;font-family:inherit;font-size:16.5px;font-weight:700;padding:12px 0;border-radius:10px;background:{{ mealTabBg }};color:{{ mealTabFg }};box-shadow:{{ mealTabShadow }};transition:all .2s;">식사주입</button>
+            <button onClick="{{ setExtra }}" style="flex:1;border:none;cursor:pointer;font-family:inherit;font-size:16.5px;font-weight:700;padding:12px 0;border-radius:10px;background:{{ extraTabBg }};color:{{ extraTabFg }};box-shadow:{{ extraTabShadow }};transition:all .2s;">추가주입</button>
+          </div>
+
+          <!-- TAB: 식사주입 -->
+          <div style="display:{{ mealDisp }};flex-direction:column;gap:16px;">
+            <p style="margin:0;color:#46586A;font-size:16.5px;">식사주입은 펌프의 <b style="color:#16222F;">가장 중심 메뉴</b>로, 식사시간·식전량 설정과 연동되어 표시됩니다.</p>
+            <div style="background:#F4F0FD;border-radius:14px;padding:14px 16px;font-size:15px;color:#3C4E60;"><b style="color:#5E3DB3;">시 · 량 · 총</b> — <b>시</b> 직전 주입 시간 · <b>량</b> 직전 주입량 · <b>총</b> 하루 총량</div>
+            <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">1</span><div style="padding-top:3px;font-size:16.5px;">메뉴 → <b>[볼러스]</b> → <b>[식사주입]</b>을 탭합니다.</div></div><img src="images/meal-1.png" alt="[식사주입] 탭 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+            <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">2</span><div style="padding-top:3px;font-size:16.5px;">설정해 둔 아침/점심/저녁 식전량이 자동으로 표시됩니다. <b>인슐린 요구량이 평소와 달라졌을 때만</b> 위/아래로 밀어 주입량을 변경하세요. 변경이 필요 없으면 그대로 두고 <b>[다음] 스와이프</b>하면 됩니다. <span style="color:#7A8898;">(매번 바꿀 필요 없이, 필요할 때만 조절하는 선택 단계입니다.)</span></div></div><img src="images/meal-2.png" alt="식전량 확인 · (선택) 조절 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+            <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">3</span><div style="padding-top:3px;font-size:16.5px;"><b>[주입하기]</b>를 탭하면 ‘식사주입을 하시겠습니까?’ 확인창이 뜹니다. 표시된 주입량이 맞는지 다시 한 번 확인한 뒤 <b>[주입하기]</b>를 탭해 주입을 시작합니다. 잘못 설정했다면 <b>[취소]</b> 버튼을 눌러 다시 설정할 수 있습니다.</div></div><img src="images/meal-3.png" alt="주입하기 확인창 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+            <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">4</span><div style="padding-top:3px;font-size:16.5px;">주입이 시작되면 화면 <b>좌측에 실제 주입되는 양(실시간)</b>, <b>우측에 설정량</b>이 함께 표시되어 진행 상황을 확인할 수 있습니다.</div></div><img src="images/meal-4.png" alt="주입 중 (좌:실시간 / 우:설정량) 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+            <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">5</span><div style="padding-top:3px;font-size:16.5px;">설정량만큼 주입이 끝나면 <b>‘완료’ 메시지</b>가 표시되고 메인 화면으로 돌아갑니다.</div></div><img src="images/meal-5.png" alt="주입 완료 메시지 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+            <div style="display:flex;gap:11px;background:#FDECEC;border:1px solid #F1C7C7;border-left:4px solid #D64545;border-radius:12px;padding:14px 15px;">
+              <span style="flex:none;margin-top:1px;"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3 L22 20 L2 20 Z" fill="none" stroke="#D64545" stroke-width="2" stroke-linejoin="round"/><line x1="12" y1="9.5" x2="12" y2="14" stroke="#D64545" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#D64545"/></svg></span>
+              <p style="margin:0;font-size:15.5px;color:#9E2B2B;"><b>재주입 방지</b> — 식사주입은 3시간에 1회만 가능합니다. 나머지 양은 <b>[추가주입 → 일반주입]</b>에서 설정해 주입하세요.</p>
+            </div>
+          </div>
+
+          <!-- TAB: 추가주입 -->
+          <div style="display:{{ extraDisp }};flex-direction:column;gap:16px;">
+            <p style="margin:0;color:#46586A;font-size:16.5px;">음식 종류에 따라 <b style="color:#16222F;">일반·스퀘어·듀얼</b> 중 적절한 방식을 선택합니다. <span style="color:#7A8898;">주입량 제한 있음 / 시간 제한 없음 · 의료진과 상의 권장</span></p>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="background:#fff;border:1px solid #E6ECF3;border-radius:12px;padding:14px;border-left:4px solid #7C5CD6;"><div style="font-weight:700;font-size:16px;">일반주입</div><div style="font-size:15px;color:#5A6B7B;margin-top:3px;">식사 외 일반 탄수화물 섭취 시. 설정량을 설정 속도로 <b>한 번에</b> 주입.</div></div>
+              <div style="background:#fff;border:1px solid #E6ECF3;border-radius:12px;padding:14px;border-left:4px solid #14B8A6;"><div style="font-weight:700;font-size:16px;">스퀘어주입</div><div style="font-size:15px;color:#5A6B7B;margin-top:3px;">고지방·고단백, 소화 지연, 긴 식사 시. 설정 시간(10분~4시간) 동안 <b>균등 분할</b> 주입.</div></div>
+              <div style="background:#fff;border:1px solid #E6ECF3;border-radius:12px;padding:14px;border-left:4px solid #A78BFA;"><div style="font-weight:700;font-size:16px;">듀얼주입</div><div style="font-size:15px;color:#5A6B7B;margin-top:3px;"><b>일반 + 스퀘어</b>. 탄수화물·단백질·지방이 모두 많은 음식에 효과적.</div></div>
+            </div>
+            <!-- 종류 서브탭 -->
+            <div style="display:flex;gap:5px;background:#ECE7F8;padding:5px;border-radius:13px;">
+              <button onClick="{{ setExNormal }}" style="flex:1;border:none;cursor:pointer;font-family:inherit;font-size:15px;font-weight:700;padding:11px 0;border-radius:9px;background:{{ exNormalBg }};color:{{ exNormalFg }};box-shadow:{{ exNormalShadow }};transition:all .2s;">일반</button>
+              <button onClick="{{ setExSquare }}" style="flex:1;border:none;cursor:pointer;font-family:inherit;font-size:15px;font-weight:700;padding:11px 0;border-radius:9px;background:{{ exSquareBg }};color:{{ exSquareFg }};box-shadow:{{ exSquareShadow }};transition:all .2s;">스퀘어</button>
+              <button onClick="{{ setExDual }}" style="flex:1;border:none;cursor:pointer;font-family:inherit;font-size:15px;font-weight:700;padding:11px 0;border-radius:9px;background:{{ exDualBg }};color:{{ exDualFg }};box-shadow:{{ exDualShadow }};transition:all .2s;">듀얼</button>
+            </div>
+
+            <!-- 일반 -->
+            <div style="display:{{ exNormalDisp }};flex-direction:column;gap:14px;">
+              <div style="background:#F4F0FD;border-radius:12px;padding:13px 15px;font-size:15px;color:#3C4E60;line-height:1.6;"><b style="color:#5E3DB3;">일반주입</b> — 식사 외 일반 탄수화물 섭취 시. 설정량을 설정 속도로 <b>한 번에</b> 주입합니다.</div>
+              <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">1</span><div style="padding-top:3px;font-size:16.5px;">메뉴 → <b>[볼러스]</b> → <b>[추가주입]</b> 탭으로 이동합니다.</div></div><img src="images/ex-normal-1.png" alt="[추가주입] 탭 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">2</span><div style="padding-top:3px;font-size:16.5px;">주입 종류에서 <b>[일반]</b>을 선택한 후 <b>[다음] 스와이프</b>.</div></div><img src="images/ex-normal-2.png" alt="[일반] 선택 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">3</span><div style="padding-top:3px;font-size:16.5px;">주입량을 설정합니다. <span style="color:#7A8898;">최대 30U/1회, 3종 총합 90U</span> → <b>[다음] 스와이프</b>.</div></div><img src="images/ex-normal-3.png" alt="일반 주입량 설정 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">4</span><div style="padding-top:3px;font-size:16.5px;"><b>[주입하기]</b>를 탭하면 설정량을 한 번에 주입합니다.</div></div><img src="images/ex-normal-4.png" alt="일반 주입하기 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">5</span><div style="padding-top:3px;font-size:16.5px;">주입 중에는 진행 화면이 표시되고, 완료 시 ‘완료’ 메시지가 표시됩니다.</div></div><img src="images/ex-normal-5.png" alt="일반 주입 진행 → 완료 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+            </div>
+
+            <!-- 스퀘어 -->
+            <div style="display:{{ exSquareDisp }};flex-direction:column;gap:14px;">
+              <div style="background:#E2F7F3;border-radius:12px;padding:13px 15px;font-size:15px;color:#2F4A3A;line-height:1.6;"><b style="color:#0E8C7E;">스퀘어주입</b> — 고지방·고단백, 소화 지연, 긴 식사 시. 설정 시간(10분~4시간) 동안 <b>균등하게 나눠</b> 주입합니다.</div>
+              <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">1</span><div style="padding-top:3px;font-size:16.5px;">메뉴 → <b>[볼러스]</b> → <b>[추가주입]</b> 탭으로 이동합니다.</div></div><img src="images/ex-square-1.png" alt="[추가주입] 탭 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">2</span><div style="padding-top:3px;font-size:16.5px;">주입 종류에서 <b>[스퀘어]</b>를 선택한 후 <b>[다음] 스와이프</b>.</div></div><img src="images/ex-square-2.png" alt="[스퀘어] 선택 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">3</span><div style="padding-top:3px;font-size:16.5px;"><b>주입량</b>을 설정합니다. <span style="color:#7A8898;">최대 30U/1회</span></div></div><img src="images/ex-square-3.png" alt="스퀘어 주입량 설정 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">4</span><div style="padding-top:3px;font-size:16.5px;">왼쪽 화면을 위로 밀어 <b>주입시간</b>을 선택 → <b>주입시간(10분~4시간)</b>을 설정합니다.</div></div><img src="images/ex-square-4.png" alt="스퀘어 주입시간 선택·설정 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">5</span><div style="padding-top:3px;font-size:16.5px;"><b>[다음] 스와이프</b>로 이동합니다.</div></div><img src="images/ex-square-4b.png" alt="스퀘어 [다음] 스와이프 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">6</span><div style="padding-top:3px;font-size:16.5px;"><b>[주입하기]</b>를 탭하면 설정 시간 동안 균등 분할 주입됩니다.</div></div><img src="images/ex-square-5.png" alt="스퀘어 [주입하기] 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">7</span><div style="padding-top:3px;font-size:16.5px;">주입 중에는 진행 화면이 표시되고, 완료 시 ‘완료’ 메시지가 표시됩니다.</div></div><img src="images/ex-square-6.png" alt="스퀘어 주입 진행 → 완료 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="display:flex;gap:11px;background:#FFF6E9;border:1px solid #F3DDB4;border-left:4px solid #E8943A;border-radius:12px;padding:14px 15px;">
+                <span style="flex:none;margin-top:1px;"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3 L22 20 L2 20 Z" fill="none" stroke="#E8943A" stroke-width="2" stroke-linejoin="round"/><line x1="12" y1="9.5" x2="12" y2="14" stroke="#E8943A" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#E8943A"/></svg></span>
+                <p style="margin:0;font-size:15.5px;color:#8A5A14;">스퀘어 주입은 <b>주입량과 주입시간을 모두</b> 입력해야 [다음]이 활성화됩니다. 00.00U 선택 시 비활성.</p>
+              </div>
+            </div>
+
+            <!-- 듀얼 -->
+            <div style="display:{{ exDualDisp }};flex-direction:column;gap:14px;">
+              <div style="background:#FBF0E5;border-radius:12px;padding:13px 15px;font-size:15px;color:#5A4326;line-height:1.6;"><b style="color:#B96A12;">듀얼주입</b> — <b>일반 + 스퀘어</b>를 결합한 방식. 탄수화물·단백질·지방이 모두 많은 음식에 효과적입니다.</div>
+              <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">1</span><div style="padding-top:3px;font-size:16.5px;">메뉴 → <b>[볼러스]</b> → <b>[추가주입]</b> 탭으로 이동합니다.</div></div><img src="images/ex-dual-1.png" alt="[추가주입] 탭 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">2</span><div style="padding-top:3px;font-size:16.5px;">주입 종류에서 <b>[듀얼]</b>을 선택한 후 <b>[다음] 스와이프</b>.</div></div><img src="images/ex-dual-2.png" alt="[듀얼] 선택 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">3</span><div style="padding-top:3px;font-size:16.5px;">먼저 <b>즉시 주입량(일반분)</b>을 설정 → <b>[다음] 스와이프</b>.</div></div><img src="images/ex-dual-3.png" alt="듀얼 — 즉시 주입량(일반분) 설정 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">4</span><div style="padding-top:3px;font-size:16.5px;"><b>스퀘어 주입량</b>을 설정합니다.</div></div><img src="images/ex-dual-4.png" alt="듀얼 — 스퀘어 주입량 설정 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">5</span><div style="padding-top:3px;font-size:16.5px;">왼쪽 화면을 위로 밀어 <b>주입시간</b>을 선택 → <b>주입시간(10분~4시간)</b>을 설정 → <b>[다음] 스와이프</b>.</div></div><img src="images/ex-dual-5.png" alt="듀얼 — 스퀘어 주입시간 설정 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="background:#fff;border:1px solid #E6ECF3;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;gap:12px;align-items:flex-start;"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent,#7C5CD6);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;">6</span><div style="padding-top:3px;font-size:16.5px;"><b>[주입하기]</b>를 탭하면 <b>일반분이 먼저 주입</b>되고, 이어 <b>스퀘어분이 설정 시간 동안 나눠 주입</b>됩니다. 각 단계의 진행 화면은 아래와 같습니다.</div></div>
+              <div style="display:flex;flex-direction:column;gap:6px;"><span style="font-size:13px;font-weight:700;color:#5E3DB3;">[주입하기] 탭</span><img src="images/ex-dual-6.png" alt="듀얼 [주입하기] 탭 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="display:flex;flex-direction:column;gap:6px;"><span style="font-size:13px;font-weight:700;color:#5E3DB3;">① 일반주입 진행</span><img src="images/ex-dual-6a.png" alt="일반주입 진행 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div>
+              <div style="display:flex;flex-direction:column;gap:6px;"><span style="font-size:13px;font-weight:700;color:#5E3DB3;">② 스퀘어주입 진행</span><img src="images/ex-dual-6b.png" alt="스퀘어주입 진행 화면" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:10px;border:1px solid #E6ECF3;background:#F2F6FB;"></div></div>
+              <div style="display:flex;gap:11px;background:#FFF6E9;border:1px solid #F3DDB4;border-left:4px solid #E8943A;border-radius:12px;padding:14px 15px;">
+                <span style="flex:none;margin-top:1px;"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3 L22 20 L2 20 Z" fill="none" stroke="#E8943A" stroke-width="2" stroke-linejoin="round"/><line x1="12" y1="9.5" x2="12" y2="14" stroke="#E8943A" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#E8943A"/></svg></span>
+                <p style="margin:0;font-size:15.5px;color:#8A5A14;">즉시(일반)분과 스퀘어분의 <b>주입량·주입시간을 모두</b> 입력해야 [다음]이 활성화됩니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="text-align:center;padding:8px 0 0;color:#9AA9B8;font-size:14px;">— 가이드 끝 · 목차에서 다른 단계로 이동 —</div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ============ BOTTOM NAV ============ -->
+  <nav style="flex:none;background:#fff;border-top:1px solid #E6ECF3;padding:12px 14px;display:flex;gap:10px;align-items:stretch;box-shadow:0 -2px 12px rgba(20,34,47,.05);z-index:30;padding-bottom:max(12px,env(safe-area-inset-bottom));">
+    <button onClick="{{ prev }}" style="flex:1;min-height:56px;border:1.5px solid #DDE6EF;background:#fff;color:#3C4E60;font-family:inherit;font-size:17px;font-weight:700;border-radius:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;opacity:{{ prevDim }};transition:opacity .2s;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 5 L8 12 L15 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>이전
+    </button>
+    <button onClick="{{ openToc }}" style="flex:none;width:62px;min-height:56px;border:1.5px solid #DDE6EF;background:#fff;color:var(--accD,#1769c4);font-family:inherit;border-radius:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><line x1="4" y1="6" x2="20" y2="6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="4" y1="12" x2="20" y2="12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="4" y1="18" x2="14" y2="18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span style="font-size:11px;font-weight:700;">목차</span>
+    </button>
+    <button onClick="{{ next }}" style="flex:1;min-height:56px;border:none;background:var(--accent,#2196F3);color:#fff;font-family:inherit;font-size:17px;font-weight:700;border-radius:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;opacity:{{ nextDim }};transition:opacity .2s;box-shadow:0 4px 12px rgba(20,34,47,.18);">
+      다음<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 5 L16 12 L9 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </nav>
+
+  <!-- ============ TOC OVERLAY + SHEET ============ -->
+  <div onClick="{{ closeToc }}" style="position:absolute;inset:0;background:rgba(14,21,30,.5);opacity:{{ tocOpacity }};pointer-events:{{ tocPe }};transition:opacity .3s;z-index:40;"></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;transform:translateY({{ sheetY }});transition:transform .38s cubic-bezier(.4,0,.2,1);z-index:50;box-shadow:0 -10px 40px rgba(14,21,30,.22);max-height:82%;display:flex;flex-direction:column;">
+    <div style="flex:none;padding:12px 0 6px;display:flex;justify-content:center;"><span style="width:42px;height:5px;border-radius:999px;background:#D8E0E8;"></span></div>
+    <div style="flex:none;display:flex;align-items:center;justify-content:space-between;padding:4px 18px 12px;border-bottom:1px solid #EEF2F6;">
+      <span style="font-size:19px;font-weight:800;">목차</span>
+      <button onClick="{{ closeToc }}" style="border:none;background:#F1F4F8;width:36px;height:36px;border-radius:50%;cursor:pointer;color:#5A6B7B;font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;">✕</button>
+    </div>
+    <div style="overflow-y:auto;padding:8px 14px 24px;">
+
+      <button onClick="{{ go0 }}" style="width:100%;text-align:left;border:none;background:transparent;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:12px;padding:15px 12px;border-radius:12px;min-height:56px;">
+        <span style="flex:none;width:28px;height:28px;border-radius:8px;background:#E8F3FE;color:#1769c4;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;">1</span>
+        <span style="flex:1;font-size:17px;font-weight:600;color:#16222F;">하루 주입 구성 이해하기</span>
+        <sc-if value="{{ cur0 }}" hint-placeholder-val="{{ false }}"><span style="flex:none;font-size:12px;font-weight:700;color:#fff;background:var(--accent,#2196F3);padding:3px 8px;border-radius:6px;">현재</span></sc-if>
+      </button>
+
+      <button onClick="{{ toggleBasal }}" style="width:100%;text-align:left;border:none;background:transparent;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:12px;padding:15px 12px;border-radius:12px;min-height:56px;">
+        <span style="flex:none;width:28px;height:28px;border-radius:8px;background:#E7F6EC;color:#1FA255;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;">2</span>
+        <span style="flex:1;font-size:17px;font-weight:700;color:#16222F;">기저 <span style="font-size:13px;color:#9AA9B8;font-weight:600;">Basal</span></span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" style="transform:rotate({{ basalRot }});transition:transform .25s;"><path d="M9 5 L16 12 L9 19" stroke="#9AA9B8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div style="display:{{ basalDisp }};flex-direction:column;padding:2px 0 6px 24px;">
+        <button onClick="{{ go1 }}" style="width:100%;text-align:left;border:none;background:transparent;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:10px;padding:13px 12px;border-radius:10px;min-height:50px;"><span style="width:7px;height:7px;border-radius:50%;background:#1FA255;flex:none;"></span><span style="flex:1;font-size:16px;color:#3C4E60;font-weight:500;">기저 설정하기</span><sc-if value="{{ cur1 }}" hint-placeholder-val="{{ false }}"><span style="flex:none;font-size:12px;font-weight:700;color:#fff;background:var(--accent,#1FA255);padding:2px 7px;border-radius:6px;">현재</span></sc-if></button>
+        <button onClick="{{ go2 }}" style="width:100%;text-align:left;border:none;background:transparent;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:10px;padding:13px 12px;border-radius:10px;min-height:50px;"><span style="width:7px;height:7px;border-radius:50%;background:#1FA255;flex:none;"></span><span style="flex:1;font-size:16px;color:#3C4E60;font-weight:500;">기저 주입하기</span><sc-if value="{{ cur2 }}" hint-placeholder-val="{{ false }}"><span style="flex:none;font-size:12px;font-weight:700;color:#fff;background:var(--accent,#1FA255);padding:2px 7px;border-radius:6px;">현재</span></sc-if></button>
+        <button onClick="{{ goPause }}" style="width:100%;text-align:left;border:none;background:transparent;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:10px;padding:13px 12px;border-radius:10px;min-height:50px;"><span style="width:7px;height:7px;border-radius:50%;background:#1FA255;flex:none;"></span><span style="flex:1;font-size:15px;color:#5A6B7B;font-weight:500;">기저 일시정지 및 재개 <span style="font-size:12px;color:#A6B6C6;">· 옵션</span></span></button>
+        <button onClick="{{ goTemp }}" style="width:100%;text-align:left;border:none;background:transparent;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:10px;padding:13px 12px;border-radius:10px;min-height:50px;"><span style="width:7px;height:7px;border-radius:50%;background:#14B8A6;flex:none;"></span><span style="flex:1;font-size:15px;color:#5A6B7B;font-weight:500;">임시기저 설정 및 실행 <span style="font-size:12px;color:#A6B6C6;">· 옵션</span></span></button>
+      </div>
+
+      <button onClick="{{ toggleBolus }}" style="width:100%;text-align:left;border:none;background:transparent;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:12px;padding:15px 12px;border-radius:12px;min-height:56px;">
+        <span style="flex:none;width:28px;height:28px;border-radius:8px;background:#EFEAFB;color:#5E3DB3;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;">3</span>
+        <span style="flex:1;font-size:17px;font-weight:700;color:#16222F;">볼러스 <span style="font-size:13px;color:#9AA9B8;font-weight:600;">Bolus</span></span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" style="transform:rotate({{ bolusRot }});transition:transform .25s;"><path d="M9 5 L16 12 L9 19" stroke="#9AA9B8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div style="display:{{ bolusDisp }};flex-direction:column;padding:2px 0 6px 24px;">
+        <button onClick="{{ go3 }}" style="width:100%;text-align:left;border:none;background:transparent;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:10px;padding:13px 12px;border-radius:10px;min-height:50px;"><span style="width:7px;height:7px;border-radius:50%;background:#7C5CD6;flex:none;"></span><span style="flex:1;font-size:16px;color:#3C4E60;font-weight:500;">볼러스 설정하기</span><sc-if value="{{ cur3 }}" hint-placeholder-val="{{ false }}"><span style="flex:none;font-size:12px;font-weight:700;color:#fff;background:var(--accent,#7C5CD6);padding:2px 7px;border-radius:6px;">현재</span></sc-if></button>
+        <button onClick="{{ go4 }}" style="width:100%;text-align:left;border:none;background:transparent;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:10px;padding:13px 12px;border-radius:10px;min-height:50px;"><span style="width:7px;height:7px;border-radius:50%;background:#7C5CD6;flex:none;"></span><span style="flex:1;font-size:16px;color:#3C4E60;font-weight:500;">볼러스 주입하기</span><sc-if value="{{ cur4 }}" hint-placeholder-val="{{ false }}"><span style="flex:none;font-size:12px;font-weight:700;color:#fff;background:var(--accent,#7C5CD6);padding:2px 7px;border-radius:6px;">현재</span></sc-if></button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 480, &quot;height&quot;: 860 },
+  &quot;largeText&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot; },
+  &quot;showProgressBar&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot; }
+}">
+class Component extends DCLogic {
+  state = { step: 0, tocOpen: false, basalOpen: true, bolusOpen: true, pauseOpen: false, tempOpen: false, bolusTab: 'meal', basalMode: 'all', bsetTab: 'time', tempMode: 'rate', extraType: 'normal' };
+
+  steps = [
+    { title: '하루 주입 구성 이해하기', group: '' },
+    { title: '기저 설정하기', group: '기저' },
+    { title: '기저 주입하기', group: '기저' },
+    { title: '볼러스 설정하기', group: '볼러스' },
+    { title: '볼러스 주입하기', group: '볼러스' },
+  ];
+
+  // 섹션별 컬러: 하루주입=블루, 기저=초록, 볼러스=보라
+  palette(group) {
+    if (group === '기저') return ['#1FA255', '#15803D', '#E7F6EC'];
+    if (group === '볼러스') return ['#7C5CD6', '#5E3DB3', '#EFEAFB'];
+    return ['#2196F3', '#1769c4', '#E8F3FE'];
+  }
+
+  componentDidMount() {
+    this.applyTheme();
+    try {
+      const s = parseInt(localStorage.getItem('g9_step'), 10);
+      if (!isNaN(s) && s >= 0 && s < this.steps.length) this.setState({ step: s });
+    } catch (e) {}
+  }
+  componentDidUpdate() { this.applyTheme(); }
+
+  applyTheme() {
+    const el = this.rootEl;
+    if (!el) return;
+    const pal = this.palette(this.steps[this.state.step].group);
+    el.style.setProperty('--accent', pal[0]);
+    el.style.setProperty('--accD', pal[1]);
+    el.style.setProperty('--accL', pal[2]);
+    el.style.setProperty('--basefs', (this.props.largeText ? 22 : 19) + 'px');
+  }
+
+  setRoot = (el) => { this.rootEl = el; this.applyTheme(); };
+
+  go(i) {
+    const step = Math.max(0, Math.min(this.steps.length - 1, i));
+    try { localStorage.setItem('g9_step', step); } catch (e) {}
+    const grp = this.steps[step].group;
+    this.setState({
+      step,
+      tocOpen: false,
+      basalOpen: grp === '기저' ? true : this.state.basalOpen,
+      bolusOpen: grp === '볼러스' ? true : this.state.bolusOpen,
+    });
+    requestAnimationFrame(() => {
+      if (this.rootEl) this.rootEl.querySelectorAll('[data-panel]').forEach(p => { p.scrollTop = 0; });
+    });
+  }
+
+  goJump(which) {
+    const targetStep = 2;
+    try { localStorage.setItem('g9_step', targetStep); } catch (e) {}
+    this.setState({
+      step: targetStep,
+      tocOpen: false,
+      basalOpen: true,
+      pauseOpen: which === 'pause' ? true : this.state.pauseOpen,
+      tempOpen: which === 'temp' ? true : this.state.tempOpen,
+    });
+    setTimeout(() => {
+      if (!this.rootEl) return;
+      const panel = this.rootEl.querySelectorAll('[data-panel]')[targetStep];
+      const el = this.rootEl.querySelector('[data-jump="' + which + '"]');
+      if (panel && el) {
+        const r1 = el.getBoundingClientRect();
+        const r2 = panel.getBoundingClientRect();
+        panel.scrollTop += (r1.top - r2.top) - 14;
+      }
+    }, 90);
+  }
+
+  renderVals() {
+    const s = this.state.step, total = this.steps.length;
+    const meal = this.state.bolusTab === 'meal';
+    const v = {
+      step: s,
+      stepNum: s + 1,
+      total,
+      title: this.steps[s].title,
+      trackStyle: `translateX(${-s * 100}%)`,
+      progressW: `${((s + 1) / total) * 100}%`,
+      prevDim: s === 0 ? '0.35' : '1',
+      nextDim: s === total - 1 ? '0.35' : '1',
+      showProgressBar: this.props.showProgressBar !== false,
+      next: () => this.go(s + 1),
+      prev: () => this.go(s - 1),
+      openToc: () => this.setState({
+        tocOpen: true,
+        basalOpen: this.steps[s].group === '기저' ? true : this.state.basalOpen,
+        bolusOpen: this.steps[s].group === '볼러스' ? true : this.state.bolusOpen,
+      }),
+      closeToc: () => this.setState({ tocOpen: false }),
+      toggleBasal: () => this.setState(st => ({ basalOpen: !st.basalOpen })),
+      toggleBolus: () => this.setState(st => ({ bolusOpen: !st.bolusOpen })),
+      togglePause: () => this.setState(st => ({ pauseOpen: !st.pauseOpen })),
+      toggleTemp: () => this.setState(st => ({ tempOpen: !st.tempOpen })),
+      goPause: () => this.goJump('pause'),
+      goTemp: () => this.goJump('temp'),
+      setMeal: () => this.setState({ bolusTab: 'meal' }),
+      setExtra: () => this.setState({ bolusTab: 'extra' }),
+      setBasalAll: () => this.setState({ basalMode: 'all' }),
+      setBasalHourly: () => this.setState({ basalMode: 'hourly' }),
+      setBsetTime: () => this.setState({ bsetTab: 'time' }),
+      setBsetDose: () => this.setState({ bsetTab: 'dose' }),
+      setBsetSpeed: () => this.setState({ bsetTab: 'speed' }),
+      setTempRate: () => this.setState({ tempMode: 'rate' }),
+      setTempAmt: () => this.setState({ tempMode: 'amount' }),
+      setExNormal: () => this.setState({ extraType: 'normal' }),
+      setExSquare: () => this.setState({ extraType: 'square' }),
+      setExDual: () => this.setState({ extraType: 'dual' }),
+      tocOpacity: this.state.tocOpen ? '1' : '0',
+      tocPe: this.state.tocOpen ? 'auto' : 'none',
+      sheetY: this.state.tocOpen ? '0' : '100%',
+      basalDisp: this.state.basalOpen ? 'flex' : 'none',
+      bolusDisp: this.state.bolusOpen ? 'flex' : 'none',
+      basalRot: this.state.basalOpen ? '90deg' : '0deg',
+      bolusRot: this.state.bolusOpen ? '90deg' : '0deg',
+      pauseDisp: this.state.pauseOpen ? 'flex' : 'none',
+      tempDisp: this.state.tempOpen ? 'flex' : 'none',
+      pauseRot: this.state.pauseOpen ? '90deg' : '0deg',
+      tempRot: this.state.tempOpen ? '90deg' : '0deg',
+      mealDisp: meal ? 'flex' : 'none',
+      extraDisp: meal ? 'none' : 'flex',
+      mealTabBg: meal ? '#fff' : 'transparent',
+      extraTabBg: meal ? 'transparent' : '#fff',
+      mealTabFg: meal ? 'var(--accD,#5E3DB3)' : '#7A8898',
+      extraTabFg: meal ? '#7A8898' : 'var(--accD,#5E3DB3)',
+      mealTabShadow: meal ? '0 1px 4px rgba(20,34,47,.12)' : 'none',
+      extraTabShadow: meal ? 'none' : '0 1px 4px rgba(20,34,47,.12)',
+      basAllDisp: this.state.basalMode === 'all' ? 'flex' : 'none',
+      basHourDisp: this.state.basalMode === 'hourly' ? 'flex' : 'none',
+      basAllBg: this.state.basalMode === 'all' ? '#fff' : 'transparent',
+      basHourBg: this.state.basalMode === 'hourly' ? '#fff' : 'transparent',
+      basAllFg: this.state.basalMode === 'all' ? '#15803D' : '#7A8898',
+      basHourFg: this.state.basalMode === 'hourly' ? '#15803D' : '#7A8898',
+      basAllShadow: this.state.basalMode === 'all' ? '0 1px 4px rgba(20,34,47,.12)' : 'none',
+      basHourShadow: this.state.basalMode === 'hourly' ? '0 1px 4px rgba(20,34,47,.12)' : 'none',
+      bsTimeDisp: this.state.bsetTab === 'time' ? 'flex' : 'none',
+      bsDoseDisp: this.state.bsetTab === 'dose' ? 'flex' : 'none',
+      bsSpeedDisp: this.state.bsetTab === 'speed' ? 'flex' : 'none',
+      bsTimeBg: this.state.bsetTab === 'time' ? '#fff' : 'transparent',
+      bsDoseBg: this.state.bsetTab === 'dose' ? '#fff' : 'transparent',
+      bsSpeedBg: this.state.bsetTab === 'speed' ? '#fff' : 'transparent',
+      bsTimeFg: this.state.bsetTab === 'time' ? '#5E3DB3' : '#7A8898',
+      bsDoseFg: this.state.bsetTab === 'dose' ? '#5E3DB3' : '#7A8898',
+      bsSpeedFg: this.state.bsetTab === 'speed' ? '#5E3DB3' : '#7A8898',
+      bsTimeShadow: this.state.bsetTab === 'time' ? '0 1px 4px rgba(20,34,47,.12)' : 'none',
+      bsDoseShadow: this.state.bsetTab === 'dose' ? '0 1px 4px rgba(20,34,47,.12)' : 'none',
+      bsSpeedShadow: this.state.bsetTab === 'speed' ? '0 1px 4px rgba(20,34,47,.12)' : 'none',
+      tempRateDisp: this.state.tempMode === 'rate' ? 'block' : 'none',
+      tempAmtDisp: this.state.tempMode === 'amount' ? 'block' : 'none',
+      tempRateBg: this.state.tempMode === 'rate' ? '#fff' : 'transparent',
+      tempAmtBg: this.state.tempMode === 'amount' ? '#fff' : 'transparent',
+      tempRateFg: this.state.tempMode === 'rate' ? '#0E8C7E' : '#7A8898',
+      tempAmtFg: this.state.tempMode === 'amount' ? '#0E8C7E' : '#7A8898',
+      tempRateShadow: this.state.tempMode === 'rate' ? '0 1px 4px rgba(20,34,47,.12)' : 'none',
+      tempAmtShadow: this.state.tempMode === 'amount' ? '0 1px 4px rgba(20,34,47,.12)' : 'none',
+      exNormalDisp: this.state.extraType === 'normal' ? 'flex' : 'none',
+      exSquareDisp: this.state.extraType === 'square' ? 'flex' : 'none',
+      exDualDisp: this.state.extraType === 'dual' ? 'flex' : 'none',
+      exNormalBg: this.state.extraType === 'normal' ? '#fff' : 'transparent',
+      exSquareBg: this.state.extraType === 'square' ? '#fff' : 'transparent',
+      exDualBg: this.state.extraType === 'dual' ? '#fff' : 'transparent',
+      exNormalFg: this.state.extraType === 'normal' ? '#5E3DB3' : '#7A8898',
+      exSquareFg: this.state.extraType === 'square' ? '#5E3DB3' : '#7A8898',
+      exDualFg: this.state.extraType === 'dual' ? '#5E3DB3' : '#7A8898',
+      exNormalShadow: this.state.extraType === 'normal' ? '0 1px 4px rgba(20,34,47,.12)' : 'none',
+      exSquareShadow: this.state.extraType === 'square' ? '0 1px 4px rgba(20,34,47,.12)' : 'none',
+      exDualShadow: this.state.extraType === 'dual' ? '0 1px 4px rgba(20,34,47,.12)' : 'none',
+      setRoot: this.setRoot,
+    };
+    for (let i = 0; i < total; i++) {
+      v['go' + i] = () => this.go(i);
+      v['cur' + i] = (i === s);
+    }
+    return v;
+  }
+}
+</script>
+</body>
+</html>
